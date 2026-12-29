@@ -9,7 +9,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.RenderHudLayerEvent;
 import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
@@ -30,7 +30,7 @@ public class PingHandler {
     }
 
     @SubscribeEvent
-    public static void renderPingDirector(RenderGuiLayerEvent.Post event) {
-        PingHandlerHelper.renderPingDirector(event.getGuiGraphics(), event.getPartialTick().getGameTimeDeltaTicks());
+    public static void renderPingDirector(RenderHudLayerEvent.Post event) {
+        PingHandlerHelper.renderPingDirector(event.getGuiGraphics(), event.getGuiGraphics().partialTicks());
     }
 }

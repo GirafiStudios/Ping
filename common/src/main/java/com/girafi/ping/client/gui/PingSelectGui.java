@@ -51,7 +51,7 @@ public class PingSelectGui extends Screen {
     }
 
     @Override
-    public void extractBackground(@Nonnull GuiGraphicsExtractor guiGraphics, int i, int i1, float i2) {
+    public void extractBackground(@Nonnull GuiGraphicsExtractor guiGraphics) {
         if (PingConfig.VISUAL.menuBackground.get()) {
             int halfWidth = (ITEM_SIZE * 4) - (ITEM_PADDING * 4);
             int halfHeight = (ITEM_SIZE + ITEM_PADDING) / 2;

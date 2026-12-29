@@ -18,7 +18,7 @@ dependencies {
     implementation("mysticdrew:common-networking-fabric:${minecraft_version}-${common_networking}")
     include("mysticdrew:common-networking-fabric:${minecraft_version}-${common_networking}")
     implementation("maven.modrinth:iris:${iris_version}+${minecraft_version}-fabric")
-    runtimeOnly("maven.modrinth:sodium:mc${minecraft_version}-${sodium_version}-fabric")
+    runtimeOnly("maven.modrinth:sodium:mc26.4-${sodium_version}-fabric")
 }
 
 loom {
@@ -53,7 +53,7 @@ task publishCurseForge(type: net.darkhax.curseforgegradle.TaskPublishCurseForge)
     mainFile.addModLoader('Fabric')
     mainFile.addRequirement('fabric-api')
     mainFile.addRequirement('forge-config-api-port')
-    def vr = rootProject.parseVersionRange(minecraft_version_range, minecraft_version)
+    def vr = rootProject.parseVersionRange(minecraft_version_range)
     mainFile.addGameVersion(*vr.quoted)
 }
 
@@ -67,7 +67,7 @@ modrinth {
     versionName = "${mod_name}-fabric-${minecraft_version}-${version}"
     versionType = "release"
     loaders = ["fabric"]
-    gameVersions = rootProject.parseVersionRange(minecraft_version_range, minecraft_version).list
+    gameVersions = rootProject.parseVersionRange(minecraft_version_range).list
     uploadFile = jar
     dependencies {
         required.project('fabric-api')

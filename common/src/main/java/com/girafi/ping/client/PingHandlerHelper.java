@@ -13,8 +13,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -114,9 +114,9 @@ public class PingHandlerHelper {
                         int j = Mth.ceil((guiGraphics.guiWidth() - 9) / 2.0F);
                         Identifier icon = pickPingIcon(pingWrapper.type);
                         int l = (int) (angleToCamera * 173.0 / 2.0 / 60.0);
-                        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, BUTTON, j + l, windowTop - 2, 9, 9, pingWrapper.color);
+                        guiGraphics.blitSprite(GuiPipeline.TEXTURED, BUTTON, j + l, windowTop - 2, 9, 9, pingWrapper.color);
                         float alpha = pingWrapper.type == PingType.ALERT ? (Mth.sin((mc.level.getGameTime() + partialTicks) * 0.25F) > 0) ? 0.85F : 0.25F : 0.85F;
-                        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, icon, j + l, windowTop - 2, 9, 9, alpha);
+                        guiGraphics.blitSprite(GuiPipeline.TEXTURED, icon, j + l, windowTop - 2, 9, 9, alpha);
                         TrackedWaypoint.PitchDirection pitchDirection = pitchDirectionToCamera(mc.gameRenderer, pingPos);
                         if (pitchDirection != TrackedWaypoint.PitchDirection.NONE) {
                             int yOffset;
@@ -129,7 +129,7 @@ public class PingHandlerHelper {
                                 directionIcon = LOCATOR_BAR_ARROW_UP;
                             }
 
-                            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, directionIcon, j + l + 1, windowTop + yOffset, 7, 5);
+                            guiGraphics.blitSprite(GuiPipeline.TEXTURED, directionIcon, j + l + 1, windowTop + yOffset, 7, 5);
                         }
                     }
             );

@@ -28,14 +28,12 @@ public class Ping {
 
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+
+            IrisApi.getInstance().assignPipeline(PingRenderType.PING_PIPELINE, IrisProgram.TEXTURED);
         }
 
         registerDeferredRegistries(eventBus);
         SOUND_EVENT_DEFERRED.register("bloop", PingSounds.BLOOP);
-
-        if (Services.PLATFORM.isModLoaded("iris")) {
-            IrisApi.getInstance().assignPipeline(PingRenderType.PING_PIPELINE, IrisProgram.TEXTURED);
-        }
     }
 
     public static void registerDeferredRegistries(IEventBus modBus) {

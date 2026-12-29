@@ -44,8 +44,8 @@ public class ClientHandler implements ClientModInitializer {
 
         LevelRenderEvents.END_EXTRACTION.register(this::stateExtraction);
 
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("ping", "overlay"), (guiGraphics, delta) -> {
-            PingHandlerHelper.renderPingDirector(guiGraphics, delta.getGameTimeDeltaTicks());
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("ping", "overlay"), (guiGraphics) -> {
+            PingHandlerHelper.renderPingDirector(guiGraphics, guiGraphics.partialTicks());
         });
     }
 

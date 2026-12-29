@@ -7,8 +7,8 @@ import com.girafi.ping.data.PingType;
 import com.girafi.ping.util.PingConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -24,10 +24,10 @@ public class PingButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
         Minecraft mc = Minecraft.getInstance();
         guiGraphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 PingHandlerHelper.BUTTON,
                 this.getX(),
                 this.getY(),
@@ -36,7 +36,7 @@ public class PingButton extends Button {
                 this.isHovered() ? ARGB.color(PingConfig.VISUAL.pingR.get(), PingConfig.VISUAL.pingG.get(), PingConfig.VISUAL.pingB.get()) : ARGB.white(this.alpha)
         );
         guiGraphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 this.pingIcon,
                 this.getX(),
                 this.getY(),
@@ -47,9 +47,9 @@ public class PingButton extends Button {
 
         if (this.isHovered()) {
             int halfHeight = (PingSelectGui.ITEM_SIZE + PingSelectGui.ITEM_PADDING) / 2;
-            int backgroundY = mc.getWindow().getGuiScaledHeight() / 4 - halfHeight;
+            int backgroundY = guiGraphics.guiHeight() / 4 - halfHeight;
             String pingString = this.pingType.toString();
-            guiGraphics.text(mc.font, pingString, mc.getWindow().getGuiScaledWidth() / 2 - mc.font.width(pingString) / 2, (backgroundY + halfHeight * 2) - 2, ARGB.white(this.alpha), true);
+            guiGraphics.text(mc.font, pingString, guiGraphics.guiWidth() / 2 - mc.font.width(pingString) / 2, (backgroundY + halfHeight * 2) - 2, ARGB.white(this.alpha), true);
         }
     }
 }

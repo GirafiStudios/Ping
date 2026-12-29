@@ -46,7 +46,7 @@ neoForge {
 dependencies {
     jarJar(implementation ("mysticdrew:common-networking-neoforge:${minecraft_version}-${common_networking}")) { transitive false }
     implementation "maven.modrinth:iris:${iris_version}+${minecraft_version}-neoforge"
-    runtimeOnly("maven.modrinth:sodium:mc${minecraft_version}-${sodium_version}-neoforge")
+    runtimeOnly("maven.modrinth:sodium:mc26.4-${sodium_version}-neoforge")
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
@@ -60,7 +60,7 @@ task publishCurseForge(type: net.darkhax.curseforgegradle.TaskPublishCurseForge)
     mainFile.addJavaVersion('Java 25')
     mainFile.releaseType = 'release'
     mainFile.addModLoader('NeoForge')
-    def vr = rootProject.parseVersionRange(minecraft_version_range, minecraft_version)
+    def vr = rootProject.parseVersionRange(minecraft_version_range)
     mainFile.addGameVersion(*vr.quoted)
 }
 
@@ -74,6 +74,6 @@ modrinth {
     versionName = "${mod_name}-neoforge-${minecraft_version}-${version}"
     versionType = "release"
     loaders = ["neoforge"]
-    gameVersions = rootProject.parseVersionRange(minecraft_version_range, minecraft_version).list
+    gameVersions = rootProject.parseVersionRange(minecraft_version_range).list
     uploadFile = jar
 }
